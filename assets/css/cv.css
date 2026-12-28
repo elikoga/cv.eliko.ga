@@ -24,3 +24,22 @@
   #cv .break-before-page { break-before: page; page-break-before: always; padding-top: 1pt; }
   #cv .table-striped tbody tr:nth-of-type(odd) { background: #f3f6f7; print-color-adjust: exact; }
 }
+/* entries */
+#cv .cv-lead { margin: .6rem 0 0; }
+#cv .cv-section h4 { border-bottom: 1px solid #cdd5dc; padding-bottom: .25rem; }
+#cv .cv-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+#cv .cv-head h5 { font-weight: 700; margin-bottom: .15rem; }
+#cv .cv-when { white-space: nowrap; color: #5b6773; }
+#cv .cv-entry { margin-bottom: .7rem; }
+#cv .cv-entry p, #cv ul { margin-bottom: .15rem; }
+#cv ul { padding-left: 1.2rem; }
+@media print {
+  body { min-width: 0 !important; }
+  #cv ul { font-size: inherit; }
+  #cv .cv-entry, #cv li { break-inside: avoid; }
+  #cv h4, #cv .cv-head { break-after: avoid; }
+  #cv .cv-head h5 { font-weight: bold; }
+  #cv .cv-entry { margin-bottom: 5pt; }
+  #cv .cv-lead { margin-top: 4pt; }
+  #cv h4 { padding-bottom: 1pt; }
+}
