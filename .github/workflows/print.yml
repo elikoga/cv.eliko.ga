@@ -1,4 +1,4 @@
-name: Print CV in Chrome
+name: Optimize CV in Chrome
 on:
   push:
     branches: [browser-print]
@@ -9,16 +9,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Print live CV pages with Chrome
-        run: |
-          mkdir -p pdf
-          for lang in en de; do
-            file="pdf/Eli-Kogan-Wang-${lang^^}-Chrome.pdf"
-            google-chrome --headless --disable-gpu --no-pdf-header-footer --virtual-time-budget=12000 --print-to-pdf="$PWD/$file" "https://cv.eliko.ga/cv/$lang/print.html"
-            test -s "$file"
-          done
+      - uses: actions/checkout@v4
+      - run: |
+          python -m venv .venv
+          .venv/bin/pip install playwright==1.51.0 pymupdf==1.25.5
+          .venv/bin/python print_cv.py
       - uses: actions/upload-artifact@v4
         with:
           name: browser-print
-          path: pdf/*.pdf
+          path: pdf/
           retention-days: 1
