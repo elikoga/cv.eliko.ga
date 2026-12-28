@@ -1,0 +1,24 @@
+name: Print CV in Chrome
+on:
+  push:
+    branches: [browser-print]
+permissions:
+  contents: read
+jobs:
+  print:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Print live CV pages with Chrome
+        run: |
+          mkdir -p pdf
+          for lang in en de; do
+            file="pdf/Eli-Kogan-Wang-${lang^^}-Chrome.pdf"
+            google-chrome --headless --disable-gpu --no-pdf-header-footer --virtual-time-budget=12000 --print-to-pdf="$PWD/$file" "https://cv.eliko.ga/cv/$lang/print.html"
+            test -s "$file"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-print
+          path: pdf/*.pdf
+          retention-days: 1
