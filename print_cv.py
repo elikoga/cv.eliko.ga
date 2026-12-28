@@ -15,11 +15,12 @@ with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=shutil.which("google-chrome"))
  for lang in ['en','de']:
   p=b.new_page()
+  p.route('**/cv/'+lang+'/print.html', lambda route: route.fulfill(path='cv/'+lang+'/print.html',content_type='text/html; charset=utf-8'))
   p.goto('https://cv.eliko.ga/cv/'+lang+'/print.html',wait_until='load')
   p.emulate_media(media='print')
-  assert p.locator('tbody tr').count()==26
+  assert p.locator('tbody tr').count()==27
   p.evaluate("document.fonts.ready")
-  style=p.add_style_tag(content='')
+  style=p.add_style_tag(content='/* print layout */')
   def test(f,pad1,pad2):
    rules=f"""  #cv[lang={lang}] {{ font-size: {f}pt; line-height: 1.21; }}
   #cv[lang={lang}] .table td, #cv[lang={lang}] .table th {{ padding: {pad1}pt 4pt; }}
